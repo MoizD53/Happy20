@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+:root {
+  --obsidian: #09090d;
+  --midnight-wine: #24131d;
+  --champagne-gold: #c9a878;
+  --dusty-rose: #a87880;
+  --ivory: #f0e8de;
+  --smoky-grey: #85818a;
+
+  --background: #09090d;
+  --foreground: #f0e8de;
+}
+
+@theme inline {
+  --color-obsidian: var(--obsidian);
+  --color-midnight-wine: var(--midnight-wine);
+  --color-champagne-gold: var(--champagne-gold);
+  --color-dusty-rose: var(--dusty-rose);
+  --color-ivory: var(--ivory);
+  --color-smoky-grey: var(--smoky-grey);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-script: var(--font-allura), cursive;
+}
+
+html {
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(201, 168, 120, 0.28);
+  color: #f0e8de;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 120, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 120, 0.5);
+}
+
+/* Typography helpers */
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+.font-handwritten {
+  font-family: var(--font-allura), cursive;
+}
+
+.font-ink {
+  font-family: var(--font-caveat), var(--font-allura), cursive;
+}
+
+/* Atmospheric Midnight Archive surfaces */
+.bg-midnight-atmosphere {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 15%, rgba(36, 19, 29, 0.72) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 75%, rgba(201, 168, 120, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 15% 80%, rgba(168, 120, 128, 0.06) 0%, transparent 65%),
+    #09090d;
+}
+
+/* Luxury glass surface */
+.glass-midnight {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 16, 22, 0.78) 0%,
+    rgba(9, 9, 13, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(201, 168, 120, 0.18);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(240, 232, 222, 0.06);
+}
+
+/* 3D Gift Box Stage */
+.perspective-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Metallic Champagne Gold gradient */
+.metallic-gold {
+  background: linear-gradient(
+    135deg,
+    #8c6d42 0%,
+    #e5cfa4 28%,
+    #c9a878 52%,
+    #f2dfc0 74%,
+    #8a693e 100%
+  );
+}
+
+.metallic-gold-text {
+  background: linear-gradient(
+    135deg,
+    #b6925e 0%,
+    #f3e2c3 45%,
+    #c9a878 70%,
+    #e8d1a7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle film grain texture */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Antique coffee-stained sepia parchment surface */
+.antique-parchment {
+  background-color: #c99d63;
+  background-image:
+    radial-gradient(ellipse 68% 54% at 48% 46%, rgba(235, 205, 155, 0.72) 0%, rgba(206, 158, 96, 0.25) 68%, transparent 100%),
+    radial-gradient(circle at 18% 22%, rgba(112, 62, 22, 0.34) 0%, transparent 32%),
+    radial-gradient(circle at 84% 74%, rgba(102, 54, 18, 0.38) 0%, transparent 36%),
+    radial-gradient(circle at 76% 18%, rgba(124, 72, 28, 0.26) 0%, transparent 28%),
+    radial-gradient(circle at 24% 82%, rgba(92, 46, 14, 0.34) 0%, transparent 30%),
+    linear-gradient(158deg, #bd8c50 0%, #d4ab70 34%, #c79859 68%, #9e6b34 100%);
+  box-shadow:
+    0 32px 85px rgba(0, 0, 0, 0.88),
+    inset 0 0 70px rgba(62, 30, 8, 0.68),
+    inset 0 0 22px rgba(38, 16, 4, 0.58);
+}
+
+/* Chapter 02: Celestial orbital motion & whispered words */
+@keyframes universe-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes universe-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes universe-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes universe-whisper {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  18%,
+  30% {
+    opacity: 0.72;
+    transform: translateY(0);
+  }
+  42%,
+  100% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+.universe-orbit-slow {
+  animation: universe-orbit-cw 44s linear infinite;
+}
+
+.universe-orbit-medium {
+  animation: universe-orbit-ccw 32s linear infinite;
+}
+
+.universe-orbit-inner {
+  animation: universe-orbit-cw 24s linear infinite;
+}
+
+.universe-twinkle {
+  animation: universe-twinkle 4.5s ease-in-out infinite;
+}
+
+.universe-whisper {
+  opacity: 0;
+  animation: universe-whisper 18s ease-in-out infinite;
+}
+
+/* Entrance Unlock Screen: Bokeh flicker, breathing light beams & star shimmer */
+@keyframes entrance-bokeh-flicker {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes entrance-light-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes entrance-star-shimmer {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+.entrance-bokeh {
+  animation: entrance-bokeh-flicker 7s ease-in-out infinite;
+}
+
+.entrance-light-breathe {
+  animation: entrance-light-breathe 9s ease-in-out infinite;
+}
+
+.entrance-star {
+  animation: entrance-star-shimmer 5s ease-in-out infinite;
+}
+
+/* Reduced motion safeguards */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .universe-whisper {
+    opacity: 0.55 !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
