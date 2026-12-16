@@ -233,10 +233,13 @@ export function ArtOfHerChapter() {
       {/* Sticky Full-Viewport Emerald Exhibition Wall + Dedicated Quote Area */}
       <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-[#071711]">
         {/* Gallery Stage Area */}
-        <div className="relative flex flex-1 items-center justify-center overflow-hidden">
+        <div className="relative flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden">
           <div
             ref={cameraStageRef}
-            className="relative aspect-[1024/498] w-full max-h-full max-w-none shrink-0"
+            style={{
+              width: "min(100%, calc((100vh - 116px) * 1024 / 498))",
+            }}
+            className="relative aspect-[1024/498] shrink-0"
           >
             <Image
               src="/images/exhibition/museum-backdrop.jpg"
