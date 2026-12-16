@@ -13,6 +13,7 @@ import { Canvas, ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
   Environment,
+  Lightformer,
   OrbitControls,
   Sparkles,
 } from "@react-three/drei";
@@ -995,7 +996,32 @@ export function BirthdayCakeScene(props: CakeSceneProps) {
         />
         <pointLight position={[-4.2, 2.2, -2.5]} intensity={16} color="#245947" />
         <pointLight position={[0, 1.4, 4.6]} intensity={12} color="#f5dfc0" />
-        <Environment preset="night" />
+        <Environment resolution={256}>
+          <Lightformer
+            form="rect"
+            intensity={2.2}
+            color="#ffe5bc"
+            position={[0, 6, -2]}
+            rotation={[Math.PI / 2, 0, 0]}
+            scale={[10, 8, 1]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.4}
+            color="#c9a878"
+            position={[-5, 3, 2]}
+            rotation={[0, Math.PI / 2, 0]}
+            scale={[6, 4, 1]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.4}
+            color="#fff1d8"
+            position={[5, 3, 2]}
+            rotation={[0, -Math.PI / 2, 0]}
+            scale={[6, 4, 1]}
+          />
+        </Environment>
         <CakeAndKnife {...props} />
       </Canvas>
     </CakeErrorBoundary>

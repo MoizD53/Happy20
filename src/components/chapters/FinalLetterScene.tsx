@@ -12,6 +12,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
   Environment,
+  Lightformer,
   Sparkles,
   Stars,
 } from "@react-three/drei";
@@ -768,7 +769,24 @@ export function FinalLetterScene(props: FinalLetterSceneProps) {
         />
         <Stars radius={45} depth={30} count={900} factor={2.2} fade speed={0.3} />
         <Sparkles count={28} scale={6} size={1.5} speed={0.2} color="#D6B884" />
-        <Environment preset="night" />
+        <Environment resolution={256}>
+          <Lightformer
+            form="rect"
+            intensity={2.0}
+            color="#fff4dc"
+            position={[0, 6, -2]}
+            rotation={[Math.PI / 2, 0, 0]}
+            scale={[10, 8, 1]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.3}
+            color="#d6b884"
+            position={[-5, 3, 2]}
+            rotation={[0, Math.PI / 2, 0]}
+            scale={[6, 4, 1]}
+          />
+        </Environment>
         <CarrierPigeon {...props} />
         <ContactShadows
           position={[0, -0.02, 0]}

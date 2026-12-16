@@ -3,6 +3,7 @@
 import {
   Component,
   ReactNode,
+  Suspense,
   useEffect,
   useImperativeHandle,
   useMemo,
@@ -14,6 +15,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
   Environment,
+  Lightformer,
   MeshReflectorMaterial,
 } from "@react-three/drei";
 import * as THREE from "three";
@@ -999,22 +1001,58 @@ export const GiftBox3D = forwardRef<GiftBox3DHandle>(function GiftBox3D(_, ref) 
           {/* Subtle Midnight-Wine Architectural Fill */}
           <pointLight position={[-4.2, 2.0, -2.0]} intensity={10} color="#52263b" />
           <pointLight position={[0, 0.2, 3.8]} intensity={6} color="#C9A878" />
-          <Environment preset="night" />
-          <LuxuryBalloons />
-          <LuxuryGiftMesh
-            innerRef={ref}
-            dragVelocityRef={dragVelocityRef}
-            isDraggingRef={isDraggingRef}
-          />
-          {/* Polished Dark Marble Studio Floor & Warm Contact Glow */}
-          <LuxuryMarbleFloor />
-          <ContactShadows
-            position={[0, -1.08, 0]}
-            opacity={0.82}
-            scale={6.5}
-            blur={2.0}
-            far={3.5}
-          />
+          {/* Self-contained Night Studio Environment (no external HDR fetch) */}
+          <Environment resolution={256}>
+            <Lightformer
+              form="rect"
+              intensity={2.4}
+              color="#ffe5bc"
+              position={[-1.5, 6, -3.5]}
+              rotation={[Math.PI / 2.4, 0, 0]}
+              scale={[8, 6, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.8}
+              color="#fff1d8"
+              position={[4, 5, 4]}
+              rotation={[Math.PI / 3, -Math.PI / 4, 0]}
+              scale={[6, 5, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.2}
+              color="#52263b"
+              position={[-5, 2, -2]}
+              rotation={[0, Math.PI / 2, 0]}
+              scale={[8, 4, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.4}
+              color="#c9a878"
+              position={[5, 2, 0]}
+              rotation={[0, -Math.PI / 2, 0]}
+              scale={[8, 4, 1]}
+            />
+          </Environment>
+          <Suspense fallback={null}>
+            <LuxuryBalloons />
+            <LuxuryGiftMesh
+              innerRef={ref}
+              dragVelocityRef={dragVelocityRef}
+              isDraggingRef={isDraggingRef}
+            />
+            {/* Polished Dark Marble Studio Floor & Warm Contact Glow */}
+            <LuxuryMarbleFloor />
+            <ContactShadows
+              position={[0, -1.08, 0]}
+              opacity={0.82}
+              scale={6.5}
+              blur={2.0}
+              far={3.5}
+            />
+          </Suspense>
         </Canvas>
       </div>
     </GiftBoxErrorBoundary>
